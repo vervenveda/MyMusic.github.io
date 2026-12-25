@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#041027">
+<meta name="description" content="Browse published music, videos, albums and playlists in the independent My Music library.">
+<title>Public Library | My Music</title>
+<link rel="stylesheet" href="../assets/my-music-front-door.css">
+<script src="../assets/public-catalog.js" defer></script>
+</head>
+<body class="my-music" data-mymusic-page="library">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../">My Music</a> / Public Library</nav>
+<a class="skip" href="#main">Skip to public collection</a>
+<main id="main">
+<header class="page-head">
+ <p class="section-eyebrow">My Music · Public Experience</p>
+ <h1>Explore the Music</h1>
+ <p>Discover published albums, singles, collections and music videos. The artist's drafts and management tools are never part of this public catalog.</p>
+ <a class="btn ghost" href="../">Return to My Music</a>
+</header>
+<section class="shell workspace" aria-labelledby="library-title">
+ <h2 class="section-title" id="library-title">Public releases</h2>
+ <div class="library-tools">
+  <label for="catalog-search">Find a release</label>
+  <input type="search" id="catalog-search" placeholder="Search titles, artist, genre, tags…" autocomplete="off">
+  <label for="catalog-kind">Collection</label>
+  <select id="catalog-kind"><option value="all">Everything</option><option value="album">Albums</option><option value="track">Tracks</option><option value="playlist">Playlists</option><option value="video">Videos</option></select>
+ </div>
+ <p id="catalog-status" role="status" aria-live="polite" style="text-align:center;color:#d6e6fa;font-size:16px">Loading the public catalog…</p>
+ <div class="library-grid" id="catalog-grid" aria-label="Published releases"></div>
+ <div id="public-player" hidden class="disclaimer" style="margin-top:24px">
+  <h2 id="player-title">Now playing</h2>
+  <audio id="catalog-audio" controls preload="metadata" style="width:100%" hidden></audio>
+  <video id="catalog-video" controls playsinline preload="metadata" style="width:100%;max-height:520px" hidden></video>
+ </div>
+</section>
+</main>
+<footer>My Music · <a href="../">Front door</a> · <a href="https://vervenveda.com/the_refrain.github.io/">The Refrain</a> · Public listening only</footer>
+<script src="https://vervenveda.com/assets/vnv-333-ticker.js"></script>
+<script src="https://vervenveda.com/assets/vnv-ticker-autopopulate.js"></script>
+<script src="https://vervenveda.com/assets/vnv-header-autopopulate.js"></script>
+<script src="https://vervenveda.com/assets/vnv-class-tools-toolbar.js?v=1.6.4"></script>
+<script src="https://vervenveda.com/assets/vnv-ecosystem-toolbar.js"></script>
+<script src="https://vervenveda.com/assets/khaemenes-campus-phrases.js" defer></script>
+<script src="https://vervenveda.com/assets/khaemenes-interlingual-core.js" defer></script>
+<script src="https://vervenveda.com/Khaemenes_Linguistics.github.io/assets/khaemenes-translator-loader.js?v=1.1.2" defer></script>
+<script src="https://vervenveda.com/assets/vnv-language.js?v=20261203-universal-rc12" defer></script>
+<script src="https://vervenveda.com/assets/vnv-support.js?v=20261216-personal" defer></script>
+</body></html>
