@@ -19,7 +19,7 @@ assert.ok(landing.includes("vnv-333-ticker.js"),"333 ticker retained");
 assert.ok(landing.includes("khaemenes-translator-loader.js"),"Canonical translator retained");
 assert.ok(landing.includes("vnv-support.js"),"Shared support loaded");
 assert.ok(!landing.includes('type="password"')&&!landing.includes('id="saveItem"'),"No fake login/admin on landing");
-assert.match(owner,/not a login form or private dashboard/);
+assert.match(owner,/<strong>not<\/strong> a login form or private dashboard/);
 assert.ok(!owner.includes('type="password"')&&!owner.includes('id="saveItem"'),"Owner status has no fake controls");
 assert.ok(library.includes("assets/public-catalog.js"),"Public catalog loader exists");
 assert.equal(manifest.schema,"my-music-public-v1");
@@ -36,7 +36,7 @@ assert.ok(style.includes("min-height:max(520px"),"Large distinct full-height her
 assert.ok(style.includes("border-radius:7px"),"VNV radius");
 assert.match(blueprint,/const DB='myMusicSovereignV2'/,"Original local-first blueprint retained");
 assert.match(blueprint,/my-music-v2/,"Legacy content preserved");
-assert.match(arch,/authentication.*server-side/i,"Architecture requires real auth");
+assert.match(arch,/authorization.*server-side/i,"Architecture requires server-side enforcement");
 assert.match(readme,/blueprint\/prototype/,"Blueprint explicitly recorded");
 const original=crypto.createHash("sha256").update(blueprint).digest("hex");
 console.log("PASS MM-01 Refrain-inspired homepage, separated public/owner routes, no invented login or media");
