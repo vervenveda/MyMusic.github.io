@@ -22,6 +22,8 @@
    if(raw.status!=="published"||!kinds.has(raw.kind)||typeof raw.title!=="string"||!raw.title.trim())return null;
    return {id:raw.id,kind:raw.kind,title:raw.title.trim().slice(0,140),
     artist:String(raw.artist||"").slice(0,140),
+    artistId:typeof raw.artistId==="string"&&/^[a-z0-9][a-z0-9_-]{0,79}$/i.test(raw.artistId)?raw.artistId:null,
+    artistSlug:typeof raw.artistSlug==="string"&&/^[a-z0-9][a-z0-9_-]{0,79}$/i.test(raw.artistSlug)?raw.artistSlug:null,
     year:String(raw.year||"").slice(0,12),
     genre:String(raw.genre||"").slice(0,80),
     tags:Array.isArray(raw.tags)?raw.tags.filter(x=>typeof x==="string").slice(0,16):[],
@@ -71,6 +73,7 @@
      if(x.artwork){art.src=x.artwork;art.alt=x.title+" cover artwork";art.loading="lazy"}
      item.append(art,make("h2",null,x.title),make("p",null,[x.artist,x.kind,x.year].filter(Boolean).join(" · ")));
      if(x.description)item.append(make("p",null,x.description));
+     if(x.artistSlug){const a=make("a","artist-link","View artist profile");a.href="../artists/#artist="+encodeURIComponent(x.artistSlug);item.append(a)}
      const row=make("div","hero-actions");
      const open=make("button","btn primary",x.kind==="video"?"Watch":x.kind==="track"?"Listen":"View collection");
      open.type="button";open.addEventListener("click",()=>choose(x));
