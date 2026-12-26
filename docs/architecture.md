@@ -63,3 +63,14 @@ Canonical site components (333 ticker, autopopulating ticker, header+translator,
 - Likes/comments/views are shared, rate-limited, privacy-preserving and moderated.
 - 10-minute and long-form media restrictions are tested against actual media-storage and streaming budgets; no inflated client-only limits.
 - Local IndexedDB prototype data stays intact unless an explicitly authorized migration has verified before/after recovery.
+
+
+## MM-03: published artist profile snapshot
+
+Public profiles are defined independently of identity provider users. The new **`catalog/public-artists.json`** is intentionally empty until the private publishing service can authorize and publish real profiles. It has schema `my-music-public-artists-v1`, version `1`, and `artists` array.
+
+A public artist record should contain a stable opaque `id`, unique public `slug`, public `name`, bio, genre/location and optional **public HTTPS** image and website URLs. Only `status: "published"` records are rendered. Slugs should remain stable after artist renaming; service ownership IDs and private account credentials must never appear in the manifest.
+
+A published release may include `artistId` and `artistSlug` in addition to the existing artist display-name field. The public library now renders a profile link only when the release has a valid public slug. The artist profile lists only explicitly published release records whose `artistId` matches the selected artist profile. **The server must enforce relationship integrity, eligibility and uniqueness before exporting a manifest**; presentation filters are not an authorization boundary.
+
+The directory and detail page use safe DOM text insertion and URL protocol checks and never open `my_music_v2.html` IndexedDB. No fabricated profiles or private admin account creation forms were added.

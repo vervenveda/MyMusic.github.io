@@ -6,6 +6,7 @@
 
 - **`index.html`** — canonical public front door, inspired by The Refrain's midnight/cosmic-blue design.
 - **`library/index.html`** — public, read-only browsing of a published catalog; currently intentionally empty. Publishing has **not** been commissioned.
+- **`artists/index.html`** — public artist directory and profile detail view. Reads an intentionally empty published-only artist manifest until genuine profiles have been approved.
 - **`owner/index.html`** — public explanation of the planned owner/artist publishing studio. **Not a login, not an administration endpoint**.
 - **`my_music_v2.html`** — original preserved **local-first blueprint/prototype**, deliberately *not* the production landing. This legacy file still contains browser-local management controls and is **not authenticated**. Anyone with its public URL can open it and manage only their own browser's local data. Do not use it to manage production releases.
 
@@ -15,7 +16,10 @@
 index.html                        # public music house front door
 assets/my-music-front-door.css    # shared cosmic skin
 assets/public-catalog.js         # read-only public collection rendering
+assets/public-artists.js         # published-only artist profile renderer
 catalog/public-releases.json     # published records only; empty until commissioned
+catalog/public-artists.json      # published artist profiles only; currently empty
+artists/index.html               # public artist discovery and biography view
 library/index.html               # listener experience
 owner/index.html                 # owner-studio commissioning status (no credentials)
 my_music_v2.html                 # preserved original local-first blueprint
